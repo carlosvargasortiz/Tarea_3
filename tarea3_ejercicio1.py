@@ -24,10 +24,13 @@ class Linea:
         self.a = punto_a
         self.b = punto_b
 
+    
+    # Propiedades básicas
+    
     def pendiente(self):
         dx = self.b.x - self.a.x
         if dx == 0:
-            return None
+            return None  # Línea vertical
         return (self.b.y - self.a.y) / dx
 
     def ordenada_origen(self):
@@ -36,8 +39,11 @@ class Linea:
             return None
         return self.a.y - m * self.a.x
 
+    # Ecuación de la recta
+    
     def ecuacion(self):
         m = self.pendiente()
+
         if m is None:
             return f"x = {self.a.x}"
 
@@ -45,15 +51,9 @@ class Linea:
         signo = "+" if b >= 0 else "-"
         return f"y = {round(m,2)}x {signo} {abs(round(b,2))}"
 
-    def contiene(self, p):
-        m = self.pendiente()
-
-        if m is None:
-            return p.x == self.a.x
-
-        b = self.ordenada_origen()
-        return round(p.y, 5) == round(m * p.x + b, 5)
-
+  
+    # Relaciones entre líneas
+    
     def es_paralela(self, otra):
         return self.pendiente() == otra.pendiente()
 
@@ -68,12 +68,27 @@ class Linea:
 
         return round(m1 * m2, 5) == -1
 
+    
+    # Pertenencia de un punto
+    
+    def contiene(self, p):
+        m = self.pendiente()
+
+        if m is None:
+            return p.x == self.a.x
+
+        b = self.ordenada_origen()
+        return round(p.y, 5) == round(m * p.x + b, 5)
+
+   
+    # Intersección
+    
     def interseccion(self, otra):
         m1, b1 = self.pendiente(), self.ordenada_origen()
         m2, b2 = otra.pendiente(), otra.ordenada_origen()
 
         if m1 == m2:
-            return None
+            return None  # Paralelas
 
         if m1 is None:
             x = self.a.x
@@ -87,6 +102,9 @@ class Linea:
 
         return Punto(x, y)
 
+    
+    # Comparación de líneas
+   
     def __eq__(self, otra):
         return isinstance(otra, Linea) and (
             (self.a == otra.a and self.b == otra.b) or
@@ -97,9 +115,9 @@ class Linea:
         return f"Línea[{self.a}, {self.b}]"
 
 
-# ----------------------------------
+
 #         CASOS DE PRUEBA
-# ----------------------------------
+
 
 # Crear puntos
 p1 = Punto(1, 2)
